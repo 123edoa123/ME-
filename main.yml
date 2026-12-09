@@ -1,0 +1,42 @@
+# Pubblica il sito su GitHub Pages ad ogni push sul branch main.
+# Richiede: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy su GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  # Permette di avviare il deploy a mano dalla scheda Actions
+  workflow_dispatch:
+
+# Permessi minimi necessari per pubblicare su Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un solo deploy alla volta; i nuovi push sostituiscono quelli in corso
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout del repository
+        uses: actions/checkout@v4
+
+      - name: Configura Pages
+        uses: actions/configure-pages@v5
+
+      - name: Carica il sito (radice del repository)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+      - name: Pubblica su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
