@@ -1,166 +1,42 @@
-Progetto: Personal Portfolio – Edo
+# Pubblica il sito su GitHub Pages ad ogni push sul branch main.
+# Richiede: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy su GitHub Pages
 
-Crea un sito web personale in HTML, CSS e JavaScript, pronto per essere pubblicato su GitHub Pages.
+on:
+  push:
+    branches: ["main"]
+  # Permette di avviare il deploy a mano dalla scheda Actions
+  workflow_dispatch:
 
-Obiettivo
+# Permessi minimi necessari per pubblicare su Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
 
-Realizzare un sito personale che rappresenti chi sono, la mia personalità, i miei interessi, le mie passioni, i videogiochi che amo e le mie competenze informatiche.
+# Un solo deploy alla volta; i nuovi push sostituiscono quelli in corso
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
 
-Il sito deve avere uno stile moderno, accattivante e personale, combinando un portfolio da developer con un'identità gaming.
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout del repository
+        uses: actions/checkout@v4
 
-Fonti di ispirazione
+      - name: Configura Pages
+        uses: actions/configure-pages@v5
 
-Utilizza questi profili pubblici per raccogliere informazioni sui miei interessi e videogiochi:
+      - name: Carica il sito (radice del repository)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
 
-Discord: 123edoa
-Steam: edobig3
-Profilo Steam: https://steamcommunity.com/profiles/76561199204355925/
-
-Non inventare informazioni che non puoi verificare.
-
-Struttura del sito
-1. Home / Hero
-Presentazione con il nickname Edo.
-Breve descrizione personale.
-Frase che rappresenti la mia personalità.
-Animazioni leggere ed effetti visivi.
-Design d'impatto.
-2. Chi sono
-Racconta chi sono e come sono.
-Personalità, carattere e modo di essere.
-Spazio per una foto o avatar.
-3. I miei interessi
-Hobby e passioni.
-Tecnologia, informatica e gaming.
-Altri interessi ricavabili dai miei profili.
-4. Gaming
-Videogiochi preferiti.
-Copertine ufficiali dei giochi.
-Nomi e descrizioni.
-Eventuali statistiche pubbliche Steam.
-Evidenzia i giochi a cui gioco maggiormente.
-5. Tech Stack & Programming Skills
-
-Crea una sezione dedicata ai linguaggi di programmazione che conosco.
-
-Linguaggi che conosco:
-
-HTML
-Python (Py)
-
-Linguaggi che sto imparando o in cui non sono ancora particolarmente esperto:
-
-JavaScript (JV)
-Java (JS)
-C#
-C++
-
-IMPORTANTE:
-
-I linguaggi senza trattino sono quelli che conosco.
-I linguaggi preceduti da trattini sono quelli che sto imparando o in cui non sono ancora bravo.
-Non presentarmi come esperto in linguaggi che sto ancora studiando.
-Usa indicatori visivi di livello senza inventare percentuali di competenza.
-Rendi la sezione facilmente modificabile.
-6. Vibe Coding
-
-Dedica una sezione speciale al mio lato Vibe Coder.
-
-Descrivimi come una persona che utilizza l'intelligenza artificiale per sviluppare progetti, sperimentare idee, creare siti web e trasformare concetti in applicazioni funzionanti.
-
-Mostra:
-
-AI-assisted coding.
-Creatività e sperimentazione.
-Sviluppo di progetti personali.
-Utilizzo dell'AI come supporto alla programmazione.
-Curiosità verso nuove tecnologie.
-
-Lo stile grafico deve richiamare un ambiente da sviluppatore, con terminali, codice e interfacce futuristiche.
-
-7. Social & Contatti
-Collegamento al profilo Steam.
-Riferimento al mio Discord.
-Sezione per eventuali altri social.
-Pulsanti per visitare i miei profili.
-8. Copyright & Proprietà intellettuale
-
-Il sito DEVE contenere una sezione copyright visibile nel footer.
-
-Inserisci obbligatoriamente:
-
-© 2026 Edo. All Rights Reserved.
-
-Aggiungi:
-
-La dicitura "Tutti i diritti riservati".
-Una dichiarazione di proprietà intellettuale sui testi, sul design e sui contenuti originali del sito.
-Un avviso contro la riproduzione e la distribuzione non autorizzata dei contenuti.
-Un link o una piccola sezione dedicata al copyright.
-
-Non aggiungere licenze open source che autorizzino il riutilizzo dei miei contenuti senza consenso.
-
-Il copyright deve avere un aspetto elegante e coerente con il tema dark del sito.
-
-Design e stile
-Tema prevalentemente dark.
-Estetica gaming + developer.
-Colori: nero, grigio scuro, viola e blu neon.
-Font moderni e leggibili.
-Animazioni fluide.
-Effetti hover.
-Elementi grafici ispirati a terminali e codice.
-Layout responsive per PC, smartphone e tablet.
-Navigazione intuitiva.
-Protezione del sito
-
-Voglio rendere il sito il meno copiabile possibile da parte dei visitatori comuni.
-
-Implementa:
-
-Disabilitazione del menu contestuale del tasto destro.
-Limitazione della selezione del testo nelle sezioni decorative.
-Limitazione del trascinamento delle immagini.
-Altre misure leggere contro la copia casuale.
-
-Non compromettere accessibilità, navigazione o usabilità.
-
-La protezione totale del codice non è tecnicamente possibile su un sito pubblico: HTML, CSS e JavaScript possono essere ispezionati dal browser.
-
-Requisiti tecnici
-HTML5, CSS3 e JavaScript vanilla.
-Nessun framework obbligatorio.
-Codice pulito, organizzato e commentato.
-Nessun backend o database.
-Caricamento rapido.
-Buona accessibilità.
-Compatibilità con GitHub Pages.
-Struttura dei file
-index.html
-style.css
-script.js
-assets/ per immagini e risorse grafiche.
-Priorità MVP
-
-Realizza prima:
-
-Homepage personale.
-Presentazione e biografia.
-Interessi.
-Gaming e Steam.
-Linguaggi di programmazione.
-Vibe Coding.
-Social e contatti.
-Copyright nel footer.
-Responsive design.
-Risultato finale
-
-Genera tutti i file necessari per il progetto.
-
-Voglio un sito che sembri realizzato da un vero developer, con una forte identità visiva e personalità.
-
-Non voglio un semplice template generico: voglio che il sito racconti Edo, il suo mondo gaming, la sua passione per la tecnologia e il suo percorso da programmatore e Vibe Coder.
-
-Il progetto deve essere pronto per essere caricato su GitHub e pubblicato tramite GitHub Pages.
-
-IMPORTANTE: il copyright © 2026 Edo deve essere effettivamente presente nel footer del sito finale, non soltanto nel codice o nella documentazione.
+      - name: Pubblica su GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
