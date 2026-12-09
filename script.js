@@ -34,7 +34,40 @@ const HERO_PHRASES = [
    { name: "Nome Gioco", desc: "Perché lo adoro", appid: 12345, hours: "120 h", favorite: true }
 */
 const GAMES = [
-  // Aggiungi qui i tuoi giochi preferiti.
+  { name: "Call of Duty",              desc: "Sparatutto in prima persona, tra campagna e multiplayer.",  appid: 1938090, favorite: true },
+  { name: "Rainbow Six Siege",         desc: "Sparatutto tattico a squadre, 5 contro 5.",                 appid: 359550,  favorite: true },
+  { name: "Phasmophobia",              desc: "Horror cooperativo a caccia di fantasmi.",                  appid: 739630,  favorite: true },
+  { name: "Sons Of The Forest",        desc: "Survival horror open world, da solo o in coop.",            appid: 1326470, favorite: true },
+  { name: "Arma Reforger",             desc: "Simulazione militare realistica e multiplayer.",            appid: 1874880 },
+  { name: "Euro Truck Simulator 2",    desc: "Simulatore di guida di camion per le strade europee.",      appid: 227300 },
+  { name: "Assetto Corsa",             desc: "Simulatore di guida realistico, tra auto e circuiti.",      appid: 244210 },
+  { name: "CarX Drift Racing Online",  desc: "Drifting online con auto personalizzabili.",                appid: 635260 }
+];
+
+/* ---- LIBRERIA ----
+   Altri giochi, solo i nomi, già in ordine di tempo di gioco.
+   Per aggiungerne uno basta una riga. */
+const LIBRARY = [
+  "The Forest", "Subnautica", "Red Dead Redemption 2", "Supermarket Together", "Ready or Not",
+  "The Sims 4", "Schedule I", "DiRT Rally 2.0", "Dead by Daylight", "FOR HONOR", "Sea of Thieves",
+  "Farming Simulator 22", "Counter-Strike 2", "War Thunder", "American Truck Simulator",
+  "DCS World Steam Edition", "Microsoft Flight Simulator (2020)", "BeamNG.drive", "Subnautica 2",
+  "Titanfall 2", "Green Hell", "Among Us", "Fallout 76", "A Way Out", "Call of Duty: Modern Warfare",
+  "Wallpaper Alive", "Garry's Mod", "Human Fall Flat", "HITMAN World of Assassination",
+  "Subnautica: Below Zero", "SWAT Commander: Prologue", "Dead Island 2", "Arma 3",
+  "Bus Simulator 21 Next Stop", "GeoGuessr Steam Edition", "Squad", "SnowRunner",
+  "SCP: Secret Laboratory", "Buckshot Roulette", "Far Cry Primal", "Fishing Planet", "R.E.P.O.",
+  "Goat Simulator 3", "Geometry Dash", "One-armed robber", "Construction Simulator", "Crosshair V2",
+  "PAYDAY 2", "Wallpaper Engine", "DON'T SCREAM TOGETHER", "Battlefield 2042", "Icarus", "skate.",
+  "RV There Yet?", "SOS OPS!", "Detroit: Become Human", "The Witcher 3: Wild Hunt — Remastered",
+  "No More Room in Hell", "FPV.SkyDive", "Rec Room", "Resident Evil 3", "World War 3",
+  "Ghost Janitors Demo", "Battlefield 6", "VRChat", "Vigor", "Trailmakers", "World of Warships",
+  "Ancestors: The Humankind Odyssey", "Stumble Guys", "World of Tanks", "Chained Together",
+  "Pyroworks", "Train Sim World 5", "Ultimate Custom Night", "War Robots: Frontiers",
+  "Offroad Mechanic Simulator: Prologue - First Job", "Demolish & Build 3 Prologue",
+  "Lossless Scaling", "Nuclear Nightmare", "Come Home", "Aimlabs", "Apex Legends", "Airline Manager",
+  "Escape Memoirs: Mini Stories", "FRESHMAN", "FUCK HITLER", "Professional Ship Simulator Demo",
+  "Burger", "Halo: The Master Chief Collection", "RaceRoom Racing Experience", "Did You See That? Demo"
 ];
 
 /* ---- SKILLS ----
@@ -102,6 +135,15 @@ function renderGames() {
     card.append(cover, info);
     box.appendChild(card);
   });
+}
+
+/* Libreria (solo nomi) */
+function renderLibrary() {
+  const list = document.getElementById("library-list");
+  const count = document.getElementById("library-count");
+  if (!list) return;
+  LIBRARY.forEach(name => list.appendChild(el("li", "", name)));
+  if (count) count.textContent = String(GAMES.length + LIBRARY.length);
 }
 
 /* Skills */
@@ -286,6 +328,7 @@ function startLightProtection() {
    --------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
   renderGames();
+  renderLibrary();
   renderSkills();
   startTyping();
   startBackground();
