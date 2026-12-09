@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edo · Gamer, Programmatore, Vibe Coder</title>
+  <meta name="description" content="Portfolio personale di Edo: gaming, programmazione e vibe coding.">
+  <meta name="theme-color" content="#07070d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2307070d'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%238b5cf6' font-family='monospace' font-weight='bold'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="nav" id="top">
+    <a class="logo" href="#hero" aria-label="Edo – torna in alto">&lt;<span>Edo</span>/&gt;</a>
+    <button class="nav-toggle" aria-label="Apri il menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-links" aria-label="Navigazione principale">
+      <a href="#about">Chi sono</a>
+      <a href="#interests">Interessi</a>
+      <a href="#gaming">Gaming</a>
+      <a href="#skills">Tech Stack</a>
+      <a href="#vibe">Vibe Coding</a>
+      <a href="#contact">Contatti</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <p class="eyebrow mono">&gt; hello, world_</p>
+        <h1 class="glitch" data-text="Edo">Edo</h1>
+        <p class="typed-line mono"><span id="typed"></span><span class="cursor" aria-hidden="true">▍</span></p>
+        <p class="hero-desc">Gamer, appassionato di tecnologia e programmatore in crescita. Trasformo idee in progetti veri, un prompt e una riga di codice alla volta.</p>
+        <blockquote class="hero-quote">“Se puoi immaginarlo, puoi farlo girare.”</blockquote>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#gaming">Il mio mondo gaming</a>
+          <a class="btn btn-ghost" href="#contact">Contattami</a>
+        </div>
+      </div>
+      <a class="scroll-hint mono" href="#about" aria-label="Scorri alla sezione successiva">scroll ↓</a>
+    </section>
+
+    <!-- ================= CHI SONO ================= -->
+    <section class="section" id="about">
+      <h2 class="section-title"><span class="mono">01.</span> Chi sono</h2>
+      <div class="about-grid">
+        <div class="avatar-card reveal">
+          <!-- Sostituisci assets/avatar.png con la tua foto o il tuo avatar -->
+          <div class="avatar-frame">
+            <img src="assets/avatar.png" alt="Avatar di Edo" width="320" height="320" draggable="false"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';">
+            <div class="avatar-fallback" aria-hidden="true">E</div>
+          </div>
+          <p class="mono avatar-caption">// aggiungi la tua foto in assets/avatar.png</p>
+        </div>
+        <div class="about-text reveal">
+          <p>Ciao, sono <strong>Edo</strong>. Mi muovo tra due mondi che si somigliano più di quanto sembri: i videogiochi e il codice. In entrambi c'è un problema da risolvere, un sistema da capire e la soddisfazione di vedere tutto funzionare.</p>
+          <p>Sto costruendo il mio percorso da programmatore partendo da <strong>HTML</strong> e <strong>Python</strong>, mentre studio altri linguaggi. Uso l'intelligenza artificiale come compagna di sviluppo per sperimentare e realizzare i miei progetti.</p>
+          <p>Mi piace imparare facendo, provare cose nuove e non fermarmi alla prima versione.</p>
+          <ul class="traits" aria-label="Tratti caratteriali">
+            <!-- Modifica liberamente questi tratti -->
+            <li>Curioso</li>
+            <li>Sperimentatore</li>
+            <li>Determinato</li>
+            <li>Sempre in apprendimento</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INTERESSI ================= -->
+    <section class="section" id="interests">
+      <h2 class="section-title"><span class="mono">02.</span> I miei interessi</h2>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🎮</div>
+          <h3>Gaming</h3>
+          <p>Videogiochi su PC, soprattutto tramite Steam. È la mia passione più grande e una fonte continua di ispirazione.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">💻</div>
+          <h3>Informatica</h3>
+          <p>Capire come funzionano software e computer, scrivere codice e smontare i problemi fino a risolverli.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🤖</div>
+          <h3>Intelligenza Artificiale</h3>
+          <p>Esplorare come l'AI possa accelerare lo sviluppo e dare forma alle idee.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">🌐</div>
+          <h3>Creare siti web</h3>
+          <p>Progettare pagine e piccoli progetti personali, curando sia il codice sia l'aspetto.</p>
+        </article>
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">💬</div>
+          <h3>Community</h3>
+          <p>Giocare, chiacchierare e condividere con gli amici su Discord e Steam.</p>
+        </article>
+        <article class="card card-add reveal">
+          <div class="card-icon" aria-hidden="true">＋</div>
+          <h3>Altro?</h3>
+          <p class="mono">// aggiungi qui altri hobby copiando una card</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= GAMING ================= -->
+    <section class="section" id="gaming">
+      <h2 class="section-title"><span class="mono">03.</span> Gaming</h2>
+      <p class="section-lead">I giochi che amo di più. I più giocati sono evidenziati.</p>
+
+      <!-- Le card vengono generate da script.js (array GAMES). -->
+      <div class="games" id="games" aria-live="polite"></div>
+
+      <div class="steam-box reveal">
+        <div>
+          <h3>Il mio profilo Steam</h3>
+          <p class="mono">nome: 123edoa · username: edobig3</p>
+          <p class="muted">Statistiche, libreria e ore di gioco sono visibili sul mio profilo pubblico.</p>
+        </div>
+        <a class="btn btn-primary" href="https://steamcommunity.com/profiles/76561199204355925/" target="_blank" rel="noopener noreferrer">Apri su Steam ↗</a>
+      </div>
+    </section>
+
+    <!-- ================= TECH STACK ================= -->
+    <section class="section" id="skills">
+      <h2 class="section-title"><span class="mono">04.</span> Tech Stack &amp; Skills</h2>
+      <p class="section-lead">Niente percentuali inventate: solo dove sono davvero oggi.</p>
+
+      <div class="skills-legend mono" aria-hidden="true">
+        <span><i class="dot dot-known"></i> Lo conosco</span>
+        <span><i class="dot dot-learning"></i> Lo sto imparando</span>
+      </div>
+
+      <!-- Sezione gestita da script.js: modifica l'array SKILLS per aggiungere o spostare linguaggi. -->
+      <div class="skills" id="skills-grid"></div>
+    </section>
+
+    <!-- ================= VIBE CODING ================= -->
+    <section class="section" id="vibe">
+      <h2 class="section-title"><span class="mono">05.</span> Vibe Coding</h2>
+      <div class="vibe-grid">
+        <div class="terminal reveal" role="img" aria-label="Finestra di terminale decorativa che mostra una sessione di vibe coding">
+          <div class="terminal-bar">
+            <i></i><i></i><i></i>
+            <span class="mono">edo@vibe: ~/progetti</span>
+          </div>
+          <pre class="terminal-body mono" id="terminal-body"><span class="t-prompt">$</span> <span class="t-cmd">idea --nuova</span>
+<span class="t-out">→ "un sito che racconta chi sono"</span>
+<span class="t-prompt">$</span> <span class="t-cmd">ai --collabora</span>
+<span class="t-out">→ prompt, iterazioni, correzioni...</span>
+<span class="t-prompt">$</span> <span class="t-cmd">run</span>
+<span class="t-ok">✔ funziona. e adesso lo miglioro.</span>
+<span class="t-prompt">$</span> <span class="cursor">▍</span></pre>
+        </div>
+        <div class="vibe-text reveal">
+          <p>Sono un <strong>Vibe Coder</strong>: uso l'intelligenza artificiale per sviluppare progetti, sperimentare idee, creare siti web e trasformare concetti in applicazioni funzionanti.</p>
+          <ul class="vibe-list">
+            <li><span class="mono">AI-assisted coding</span> – programmo insieme all'AI per andare più veloce e imparare di più.</li>
+            <li><span class="mono">Creatività &amp; sperimentazione</span> – provo, rompo, correggo, riprovo.</li>
+            <li><span class="mono">Progetti personali</span> – il modo migliore per imparare è costruire cose mie.</li>
+            <li><span class="mono">AI come supporto</span> – uno strumento che affianca, non che sostituisce la comprensione.</li>
+            <li><span class="mono">Curiosità</span> – sempre pronto a provare nuove tecnologie.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTATTI ================= -->
+    <section class="section" id="contact">
+      <h2 class="section-title"><span class="mono">06.</span> Social &amp; Contatti</h2>
+      <div class="contact-grid">
+        <a class="contact-card reveal" href="https://steamcommunity.com/profiles/76561199204355925/" target="_blank" rel="noopener noreferrer">
+          <span class="contact-name">Steam</span>
+          <span class="mono muted">edobig3 · 123edoa</span>
+          <span class="contact-go">Visita il profilo ↗</span>
+        </a>
+        <div class="contact-card reveal">
+          <span class="contact-name">Discord</span>
+          <span class="mono muted" id="discord-name">123edoa</span>
+          <button class="btn btn-ghost btn-small" type="button" id="copy-discord">Copia username</button>
+        </div>
+        <!-- Aggiungi altri social copiando una card:
+        <a class="contact-card" href="URL" target="_blank" rel="noopener noreferrer">
+          <span class="contact-name">Nome</span>
+          <span class="mono muted">@username</span>
+          <span class="contact-go">Visita il profilo ↗</span>
+        </a> -->
+        <div class="contact-card card-add reveal">
+          <span class="contact-name">Altri social</span>
+          <span class="mono muted">// GitHub, YouTube, Twitch... da aggiungere</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER / COPYRIGHT ================= -->
+  <footer class="footer" id="copyright">
+    <div class="footer-inner">
+      <p class="copyright-main">© 2026 Edo. All Rights Reserved.</p>
+      <p class="copyright-sub">Tutti i diritti riservati.</p>
+      <details class="copyright-details">
+        <summary>Copyright &amp; Proprietà intellettuale</summary>
+        <div class="copyright-text">
+          <p>I testi, il design, la grafica, il codice e tutti i contenuti originali di questo sito sono di proprietà di Edo e sono protetti dalle leggi sul diritto d'autore.</p>
+          <p>È vietata la riproduzione, la copia, la modifica, la distribuzione o la pubblicazione, totale o parziale, dei contenuti di questo sito senza previa autorizzazione scritta dell'autore.</p>
+          <p>Marchi, loghi e copertine dei videogiochi appartengono ai rispettivi proprietari e sono mostrati a solo scopo illustrativo. Questo sito non è affiliato né approvato da Valve, Steam o dai publisher citati.</p>
+        </div>
+      </details>
+      <p class="footer-note mono">Fatto con passione, codice e un pizzico di AI.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
