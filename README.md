@@ -1,52 +1,40 @@
 # Edo · Portfolio
 
-Questo è il mio sito personale. Ci ho messo dentro chi sono, i giochi che gioco di più, i linguaggi che conosco (e quelli che sto ancora imparando) e il mio modo di programmare: sono un Vibe Coder, quindi uso l'AI per costruire i miei progetti.
+> Gamer, programmatore in crescita e Vibe Coder.
 
-È fatto solo con HTML, CSS e JavaScript, senza framework e senza backend. Lo tengo online con GitHub Pages.
+Questo è il mio sito personale: un posto dove raccontare chi sono, cosa mi piace e come lavoro. Unisce due mondi che sento miei, quello dei videogiochi e quello del codice, con uno stile dark da terminale, tra viola e blu neon.
 
-## Cosa c'è dentro
+## Chi sono
 
-- **Home**: presentazione con effetto macchina da scrivere e sfondo animato
-- **Chi sono**: due righe su di me, con il mio avatar
-- **Interessi**: gaming, informatica, AI, siti web, community
-- **Gaming**: i miei giochi più giocati con le copertine, più la libreria completa e il mio profilo Steam
-- **Tech Stack**: HTML e Python che conosco, JavaScript, Java, C# e C++ che sto imparando
-- **Vibe Coding**: la parte dedicata a come lavoro con l'AI, in versione terminale
-- **Contatti**: Steam e Discord
-- **Footer**: copyright e proprietà intellettuale
+Mi chiamo Edo (online **123edoa**). Mi muovo tra videogiochi e programmazione perché in entrambi c'è un sistema da capire e il gusto di vederlo funzionare. Sono curioso, mi piace provare cose nuove e imparare costruendo, senza fermarmi alla prima versione.
 
-## Struttura
+## Cosa trovi nel sito
 
-```
-index.html      struttura e testi
-style.css       tema dark, colori nelle variabili :root
-script.js       dati (giochi, linguaggi, frasi) ed effetti
-assets/         immagini, tra cui avatar.png
-.github/        workflow per la pubblicazione su GitHub Pages
-```
+- **Home**: una presentazione con effetto macchina da scrivere e uno sfondo animato a particelle.
+- **Chi sono**: il mio avatar, il mio carattere e il mio modo di essere.
+- **Interessi**: gaming, informatica, intelligenza artificiale, creazione di siti web e community.
+- **Gaming**: i giochi a cui gioco di più con le copertine ufficiali, la mia libreria Steam e il link al mio profilo.
+- **Tech Stack**: i linguaggi che conosco, HTML e Python, e quelli che sto ancora imparando, JavaScript, Java, C# e C++. I livelli sono indicatori visivi, non percentuali, perché preferisco essere onesto su dove sono davvero.
+- **Vibe Coding**: la sezione sul mio modo di programmare con l'AI, in versione terminale.
+- **Contatti**: Steam e Discord.
 
-## Come lo modifico
+## Il mio lato Vibe Coder
 
-- **Giochi**: array `GAMES` in `script.js` per quelli con la copertina, array `LIBRARY` per i soli nomi. La copertina si carica dall'`appid` di Steam.
-- **Linguaggi**: array `SKILLS` in `script.js`. Per spostarne uno tra "lo conosco" e "lo sto imparando" cambio `status`. Le tacche sono solo un indicatore visivo, non percentuali.
-- **Colori**: variabili all'inizio di `style.css`.
-- **Avatar**: sostituisco `assets/avatar.png`.
+Uso l'intelligenza artificiale come compagna di sviluppo: la sfrutto per sperimentare idee, creare siti web e trasformare concetti in progetti funzionanti. Per me l'AI è un supporto che mi fa imparare più in fretta, non una scorciatoia per non capire cosa sto facendo. Questo sito è un esempio di come lavoro.
 
-## Pubblicazione
+## Come è fatto
 
-1. Carico tutto su un repository pubblico, branch `main`.
-2. In **Settings → Pages → Source** scelgo **GitHub Actions**.
-3. Ad ogni push il workflow in `.github/workflows/main.yml` aggiorna il sito.
-
-## Nota sulla protezione
-
-Ho disattivato il tasto destro, il trascinamento delle immagini e la selezione del testo nelle parti decorative, per scoraggiare la copia casuale. Ma HTML, CSS e JavaScript di un sito pubblico si possono sempre ispezionare dal browser, quindi è solo una protezione leggera.
+- HTML5, CSS3 e JavaScript vanilla, senza framework e senza backend
+- Tema dark con animazioni leggere ed effetti hover
+- Layout responsive per PC, tablet e smartphone
+- Attenzione all'accessibilità: navigazione da tastiera, contrasti leggibili e rispetto di `prefers-reduced-motion`
+- Alcune protezioni leggere contro la copia casuale dei contenuti
+- Online grazie a GitHub Pages
 
 ## Copyright
 
-© 2026 Edo. All Rights Reserved.
-Tutti i diritti riservati.
+© 2026 123edoa. All Rights Reserved. Tutti i diritti riservati.
 
-Testi, design, codice e contenuti originali di questo progetto sono di mia proprietà. Non è permesso copiarli, modificarli, riutilizzarli o distribuirli senza il mio consenso scritto. Questo progetto non ha nessuna licenza open source.
+Testi, design, codice e contenuti originali di questo progetto sono di proprietà di 123edoa. Non è consentito copiarli, modificarli, riutilizzarli o distribuirli, in tutto o in parte, senza consenso scritto. Per i dettagli vedi il file [LICENSE](LICENSE).
 
-Marchi, loghi e copertine dei videogiochi appartengono ai rispettivi proprietari e li uso solo per mostrare i giochi che mi piacciono. Il sito non è affiliato a Valve, a Steam o ai publisher citati.
+Marchi, loghi e copertine dei videogiochi appartengono ai rispettivi proprietari e sono mostrati solo a scopo illustrativo. Il sito non è affiliato a Valve, Steam o ai publisher citati.
