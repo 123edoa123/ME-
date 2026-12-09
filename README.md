@@ -29,5 +29,5 @@ Il sito disattiva il tasto destro, il trascinamento delle immagini e la selezion
 
 ## Copyright
 
-© 2026 123edoa. All Rights Reserved. Tutti i diritti riservati.
+© 2026 Edo. All Rights Reserved. Tutti i diritti riservati.
 Nessuna licenza open source è associata a questo progetto: testi, design e contenuti originali non possono essere riutilizzati senza consenso scritto dell'autore.
