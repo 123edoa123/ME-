@@ -44,10 +44,10 @@ const GAMES = [
    Per spostare un linguaggio tra le due categorie cambia solo "status". */
 const SKILLS = [
   { name: "HTML",       status: "known",    level: 3, note: "Lo conosco e lo uso nei miei progetti." },
-  { name: "Python",     status: "known",    level: 2, note: "Lo conosco e continuo a praticarlo." },
+  { name: "Python",     status: "known",    level: 3, note: "Lo conosco e continuo a praticarlo." },
   { name: "JavaScript", status: "learning", level: 3, note: "In fase di apprendimento." },
-  { name: "Java",       status: "learning", level: 1, note: "In fase di apprendimento." },
-  { name: "C#",         status: "learning", level: 1, note: "In fase di apprendimento." },
+  { name: "Java",       status: "learning", level: 3, note: "In fase di apprendimento." },
+  { name: "C#",         status: "learning", level: 3, note: "In fase di apprendimento." },
   { name: "C++",        status: "learning", level: 3, note: "In fase di apprendimento." }
 ];
 const SKILL_MAX_LEVEL = 4;
