@@ -209,12 +209,25 @@
         <div class="copyright-text">
           <p>I testi, il design, la grafica, il codice e tutti i contenuti originali di questo sito sono di proprietà di Edo e sono protetti dalle leggi sul diritto d'autore.</p>
           <p>È vietata la riproduzione, la copia, la modifica, la distribuzione o la pubblicazione, totale o parziale, dei contenuti di questo sito senza previa autorizzazione scritta dell'autore.</p>
-          <p>Marchi, loghi e copertine dei videogiochi appartengono ai rispettivi proprietari e sono mostrati a solo scopo illustrativo. Questo sito non è affiliato né approvato da Valve, Steam o dai publisher citati.</p>
+          <p>La musica di sottofondo appartiene ai rispettivi artisti e titolari dei diritti. Marchi, loghi e copertine dei videogiochi appartengono ai rispettivi proprietari e sono mostrati a solo scopo illustrativo. Questo sito non è affiliato né approvato da Valve, Steam o dai publisher citati.</p>
         </div>
       </details>
       <p class="footer-note mono">Fatto con passione, codice e un pizzico di AI.</p>
     </div>
   </footer>
+
+  <!-- ================= MUSICA DI SOTTOFONDO ================= -->
+  <div class="music" id="music">
+    <button class="music-btn" id="music-btn" type="button" aria-label="Musica di sottofondo" aria-expanded="false" aria-controls="music-panel">
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="music-label mono">Musica</span>
+    </button>
+    <div class="music-panel" id="music-panel" hidden>
+      <p class="music-title mono">♪ Colonna sonora</p>
+      <div id="music-embed"></div>
+      <p class="music-note">Premi play sul player. Il volume si regola dal player o dal dispositivo.</p>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
