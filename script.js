@@ -284,11 +284,15 @@ function startNav() {
 }
 
 /* Musica di sottofondo
+   I browser non permettono di far partire l'audio da soli all'apertura di una
+   pagina: serve un click. Per questo all'ingresso compare una schermata con
+   "Entra con la musica", e quel click avvia la colonna sonora.
    - Se esiste il file assets/music.mp3 viene riprodotto in loop a volume BASSO
-     (MUSIC.volume, da 0 a 1) e parte alla prima interazione del visitatore,
-     perché i browser bloccano l'audio automatico.
-   - Altrimenti compare il player Spotify: Spotify non permette né l'avvio
-     automatico né il controllo del volume dal sito, quindi si preme play a mano. */
+     (MUSIC.volume, da 0 a 1).
+   - Altrimenti si usa il player Spotify: Spotify non permette di regolare il
+     volume dal sito e senza accesso a Spotify riproduce solo un'anteprima di
+     30 secondi. L'avvio automatico dipende dal browser; se non parte, basta
+     premere play sul player. */
 const MUSIC = {
   file: "assets/music.mp3",
   spotifyId: "2GLGA7ft10VV1kO3L0f8oO",
@@ -300,39 +304,80 @@ function startMusic() {
   const btn = document.getElementById("music-btn");
   const panel = document.getElementById("music-panel");
   const embed = document.getElementById("music-embed");
+  const gate = document.getElementById("gate");
+  const gateYes = document.getElementById("gate-yes");
+  const gateNo = document.getElementById("gate-no");
   if (!root || !btn || !panel || !embed) return;
 
   let mode = "embed";
   let audio = null;
   let wantsPlay = true;
+  let controller = null;
+  let spotifyApi = null;
 
-  function store(value) {
-    try { sessionStorage.setItem("music-off", value ? "0" : "1"); } catch (e) { /* ignora */ }
+  /* Preferenze della sessione (se lo storage non è disponibile, si ignora) */
+  function store(key, value) {
+    try { sessionStorage.setItem(key, value); } catch (e) { /* ignora */ }
   }
-  function isOff() {
-    try { return sessionStorage.getItem("music-off") === "1"; } catch (e) { return false; }
+  function read(key) {
+    try { return sessionStorage.getItem(key); } catch (e) { return null; }
+  }
+  const isOff = () => read("music-off") === "1";
+  const gateSeen = () => read("music-gate") === "1";
+
+  /* ---- Player Spotify ---- */
+  function loadSpotifyApi() {
+    if (spotifyApi) return spotifyApi;
+    spotifyApi = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("timeout")), 6000);
+      window.onSpotifyIframeApiReady = api => { clearTimeout(timer); resolve(api); };
+      const s = document.createElement("script");
+      s.src = "https://open.spotify.com/embed/iframe-api/v1";
+      s.async = true;
+      s.onerror = () => { clearTimeout(timer); reject(new Error("errore")); };
+      document.head.appendChild(s);
+    });
+    return spotifyApi;
   }
 
-  /* ---- Modalità player Spotify ---- */
-  function togglePanel() {
-    const open = panel.hidden;
+  function plainFrame() {
+    embed.textContent = "";
+    const frame = document.createElement("iframe");
+    frame.src = "https://open.spotify.com/embed/track/" + encodeURIComponent(MUSIC.spotifyId) + "?utm_source=generator&theme=0";
+    frame.title = "Player Spotify";
+    frame.width = "100%";
+    frame.height = "80";
+    frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+    frame.style.border = "0";
+    frame.style.borderRadius = "12px";
+    embed.appendChild(frame);
+  }
+
+  function mountEmbed(autoplay) {
+    if (controller) { if (autoplay) controller.play(); return; }
+    if (embed.firstChild) return;
+    const target = document.createElement("div");
+    embed.appendChild(target);
+    loadSpotifyApi().then(api => {
+      api.createController(target, { uri: "spotify:track:" + MUSIC.spotifyId, width: "100%", height: 80 }, ctrl => {
+        controller = ctrl;
+        if (autoplay) ctrl.addListener("ready", () => ctrl.play());
+      });
+    }).catch(plainFrame);
+  }
+
+  function setPanel(open) {
     panel.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
-    if (open && !embed.firstChild) {
-      const frame = document.createElement("iframe");
-      frame.src = "https://open.spotify.com/embed/track/" + encodeURIComponent(MUSIC.spotifyId) + "?utm_source=generator&theme=0";
-      frame.title = "Player Spotify";
-      frame.width = "100%";
-      frame.height = "80";
-      frame.loading = "lazy";
-      frame.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-      frame.style.border = "0";
-      frame.style.borderRadius = "12px";
-      embed.appendChild(frame);
-    }
   }
 
-  /* ---- Modalità file audio locale ---- */
+  function togglePanel() {
+    const open = panel.hidden;
+    setPanel(open);
+    if (open) mountEmbed(false);
+  }
+
+  /* ---- File audio locale ---- */
   function setPlaying(playing) {
     root.classList.toggle("playing", playing);
     btn.setAttribute("aria-pressed", String(playing));
@@ -344,6 +389,19 @@ function startMusic() {
     return audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false));
   }
 
+  /* Dopo un ricaricamento della pagina: riprova, o parte al primo gesto */
+  function armAutostart() {
+    tryPlay().then(() => {
+      if (!audio.paused) return;
+      const events = ["pointerdown", "keydown", "touchstart"];
+      const kick = () => {
+        events.forEach(e => window.removeEventListener(e, kick));
+        if (wantsPlay) tryPlay();
+      };
+      events.forEach(e => window.addEventListener(e, kick, { once: true, passive: true }));
+    });
+  }
+
   function initFile() {
     mode = "file";
     audio = new Audio(MUSIC.file);
@@ -353,36 +411,71 @@ function startMusic() {
     btn.removeAttribute("aria-expanded");
     btn.removeAttribute("aria-controls");
     setPlaying(false);
+    if (gateSeen() && wantsPlay) armAutostart();
+  }
 
-    if (!wantsPlay) return;
-    /* I browser consentono l'audio solo dopo un gesto: parte alla prima interazione */
-    tryPlay().then(() => {
-      if (audio.paused) {
-        const events = ["pointerdown", "keydown", "touchstart"];
-        const kick = () => {
-          events.forEach(e => window.removeEventListener(e, kick));
-          if (wantsPlay) tryPlay();
-        };
-        events.forEach(e => window.addEventListener(e, kick, { once: true, passive: true }));
+  function startPlayback() {
+    if (mode === "file") {
+      wantsPlay = true;
+      store("music-off", "0");
+      tryPlay();
+    } else {
+      setPanel(true);
+      mountEmbed(true);
+    }
+  }
+
+  /* ---- Schermata d'ingresso ---- */
+  function openGate() {
+    if (!gate || !gateYes || !gateNo) return;
+    gate.hidden = false;
+    document.body.classList.add("gate-open");
+    if (mode === "embed") loadSpotifyApi().catch(() => { /* si userà il player semplice */ });
+    gateYes.focus();
+  }
+
+  function closeGate(withMusic) {
+    store("music-gate", "1");
+    gate.hidden = true;
+    document.body.classList.remove("gate-open");
+    if (withMusic) {
+      startPlayback();
+    } else if (mode === "file") {
+      wantsPlay = false;
+      store("music-off", "1");
+    }
+    btn.focus();
+  }
+
+  if (gate && gateYes && gateNo) {
+    gateYes.addEventListener("click", () => closeGate(true));
+    gateNo.addEventListener("click", () => closeGate(false));
+    gate.addEventListener("keydown", e => {
+      if (e.key === "Escape") { closeGate(false); return; }
+      if (e.key === "Tab") {
+        /* il focus resta sui due pulsanti finché la schermata è aperta */
+        const first = e.shiftKey ? gateYes : gateNo;
+        const last = e.shiftKey ? gateNo : gateYes;
+        if (document.activeElement === first) { e.preventDefault(); last.focus(); }
       }
     });
   }
 
+  /* ---- Pulsante flottante ---- */
   btn.addEventListener("click", () => {
     if (mode === "file") {
-      if (audio.paused) { wantsPlay = true; store(true); tryPlay(); }
-      else { wantsPlay = false; store(false); audio.pause(); setPlaying(false); }
+      if (audio.paused) { wantsPlay = true; store("music-off", "0"); tryPlay(); }
+      else { wantsPlay = false; store("music-off", "1"); audio.pause(); setPlaying(false); }
     } else {
       togglePanel();
     }
   });
 
-  /* Controlla se esiste il file locale, altrimenti resta il player Spotify */
-  if (MUSIC.file && window.fetch) {
-    fetch(MUSIC.file, { method: "HEAD" })
-      .then(r => { if (r.ok) initFile(); })
-      .catch(() => { /* resta il player Spotify */ });
-  }
+  /* Controlla se esiste il file locale; poi mostra la schermata d'ingresso */
+  const modeReady = (MUSIC.file && window.fetch)
+    ? fetch(MUSIC.file, { method: "HEAD" }).then(r => { if (r.ok) initFile(); }).catch(() => { /* resta Spotify */ })
+    : Promise.resolve();
+  modeReady.then(() => { if (!gateSeen()) openGate(); });
 }
 
 /* Copia username Discord */
